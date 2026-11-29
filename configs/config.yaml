@@ -1,0 +1,59 @@
+server:
+  addr: ":8080"
+  read_timeout: 30s
+  write_timeout: 120s
+  idle_timeout: 60s
+  shutdown_timeout: 10s
+
+auth:
+  keys:
+    # gateway api key (given to gateway clients) -> logical client name
+    ${GATEWAY_CLIENT_KEY}: "default-client"
+
+providers:
+  - name: openrouter
+    kind: openrouter
+    base_url: "https://openrouter.ai/api/v1"
+    api_key: ${OPENROUTER_API_KEY}
+    timeout: 60s
+
+fallback:
+  # provider:model pairs tried in order for every request.
+  chain:
+    - "openrouter:openai/gpt-4o-mini"
+    - "openrouter:anthropic/claude-3-haiku"
+    - "openrouter:meta-llama/llama-3.1-8b-instruct"
+  max_retries: 2
+  base_backoff: 200ms
+  max_backoff: 5s
+
+rate_limit:
+  default_rps: 5
+  default_burst: 10
+
+cost_cap:
+  default_daily_usd: 5.0
+  default_monthly_usd: 50.0
+
+cache:
+  enabled: true
+  backend: memory # memory | redis
+  ttl: 5m
+  max_keys: 10000
+  redis_addr: "127.0.0.1:6379"
+
+pricing:
+  # USD per 1K tokens, update to match current OpenRouter prices.
+  "openai/gpt-4o-mini":
+    input_per_1k: 0.00015
+    output_per_1k: 0.0006
+  "anthropic/claude-3-haiku":
+    input_per_1k: 0.00025
+    output_per_1k: 0.00125
+  "meta-llama/llama-3.1-8b-instruct":
+    input_per_1k: 0.00005
+    output_per_1k: 0.00008
+
+logging:
+  level: info
+  format: json

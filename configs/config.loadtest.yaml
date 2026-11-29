@@ -1,0 +1,50 @@
+server:
+  addr: ":8081"
+  read_timeout: 30s
+  write_timeout: 120s
+  idle_timeout: 60s
+  shutdown_timeout: 5s
+
+auth:
+  keys:
+    loadtest-key: "loadtest-client"
+
+providers:
+  - name: mock-primary
+    kind: mock
+  - name: mock-secondary
+    kind: mock
+
+fallback:
+  chain:
+    - "mock-primary:mock-model-a"
+    - "mock-secondary:mock-model-b"
+  max_retries: 2
+  base_backoff: 50ms
+  max_backoff: 500ms
+
+rate_limit:
+  default_rps: 1000
+  default_burst: 200
+
+cost_cap:
+  default_daily_usd: 1000
+  default_monthly_usd: 10000
+
+cache:
+  enabled: true
+  backend: memory
+  ttl: 1m
+  max_keys: 5000
+
+pricing:
+  "mock-model-a":
+    input_per_1k: 0.0001
+    output_per_1k: 0.0002
+  "mock-model-b":
+    input_per_1k: 0.00005
+    output_per_1k: 0.0001
+
+logging:
+  level: warn
+  format: json
