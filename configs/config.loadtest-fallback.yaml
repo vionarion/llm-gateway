@@ -1,0 +1,50 @@
+server:
+  addr: "127.0.0.1:18082"
+  read_timeout: 30s
+  write_timeout: 120s
+  idle_timeout: 60s
+  shutdown_timeout: 5s
+
+auth:
+  keys:
+    loadtest-key: "loadtest-client"
+
+providers:
+  - name: mock-primary
+    kind: mock
+    mock_latency: 80ms
+    mock_fail_rate: 1.0 # always fails, forcing every request onto the fallback path
+  - name: mock-secondary
+    kind: mock
+    mock_latency: 80ms
+
+fallback:
+  chain:
+    - "mock-primary:mock-model-a"
+    - "mock-secondary:mock-model-b"
+  max_retries: 1
+  base_backoff: 50ms
+  max_backoff: 500ms
+
+rate_limit:
+  default_rps: 100000
+  default_burst: 20000
+
+cost_cap:
+  default_daily_usd: 1000
+  default_monthly_usd: 10000
+
+cache:
+  enabled: false
+
+pricing:
+  "mock-model-a":
+    input_per_1k: 0.0001
+    output_per_1k: 0.0002
+  "mock-model-b":
+    input_per_1k: 0.00005
+    output_per_1k: 0.0001
+
+logging:
+  level: warn
+  format: json

@@ -12,15 +12,15 @@ import (
 )
 
 type Config struct {
-	Server   ServerConfig            `yaml:"server"`
-	Auth     AuthConfig              `yaml:"auth"`
-	Providers []ProviderConfig       `yaml:"providers"`
-	Fallback FallbackConfig          `yaml:"fallback"`
-	RateLimit RateLimitConfig        `yaml:"rate_limit"`
-	CostCap  CostCapConfig           `yaml:"cost_cap"`
-	Cache    CacheConfig             `yaml:"cache"`
-	Pricing  map[string]ModelPricing `yaml:"pricing"`
-	Logging  LoggingConfig           `yaml:"logging"`
+	Server    ServerConfig            `yaml:"server"`
+	Auth      AuthConfig              `yaml:"auth"`
+	Providers []ProviderConfig        `yaml:"providers"`
+	Fallback  FallbackConfig          `yaml:"fallback"`
+	RateLimit RateLimitConfig         `yaml:"rate_limit"`
+	CostCap   CostCapConfig           `yaml:"cost_cap"`
+	Cache     CacheConfig             `yaml:"cache"`
+	Pricing   map[string]ModelPricing `yaml:"pricing"`
+	Logging   LoggingConfig           `yaml:"logging"`
 }
 
 type ServerConfig struct {
@@ -68,11 +68,11 @@ type CostCapConfig struct {
 }
 
 type CacheConfig struct {
-	Enabled bool          `yaml:"enabled"`
-	Backend string        `yaml:"backend"` // "memory" | "redis"
-	TTL     time.Duration `yaml:"ttl"`
-	MaxKeys int           `yaml:"max_keys"`
-	RedisAddr string      `yaml:"redis_addr"`
+	Enabled   bool          `yaml:"enabled"`
+	Backend   string        `yaml:"backend"` // "memory" | "redis"
+	TTL       time.Duration `yaml:"ttl"`
+	MaxKeys   int           `yaml:"max_keys"`
+	RedisAddr string        `yaml:"redis_addr"`
 }
 
 type ModelPricing struct {

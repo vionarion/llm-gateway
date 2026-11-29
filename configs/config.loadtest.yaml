@@ -1,5 +1,5 @@
 server:
-  addr: ":8081"
+  addr: "127.0.0.1:18081"
   read_timeout: 30s
   write_timeout: 120s
   idle_timeout: 60s
@@ -12,8 +12,10 @@ auth:
 providers:
   - name: mock-primary
     kind: mock
+    mock_latency: 80ms
   - name: mock-secondary
     kind: mock
+    mock_latency: 80ms
 
 fallback:
   chain:
@@ -24,8 +26,8 @@ fallback:
   max_backoff: 500ms
 
 rate_limit:
-  default_rps: 1000
-  default_burst: 200
+  default_rps: 100000
+  default_burst: 20000
 
 cost_cap:
   default_daily_usd: 1000
