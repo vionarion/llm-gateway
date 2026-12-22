@@ -1,5 +1,7 @@
 # llm-gateway
 
+[![CI](https://github.com/vionarion/llm-gateway/actions/workflows/ci.yml/badge.svg)](https://github.com/vionarion/llm-gateway/actions/workflows/ci.yml)
+
 An OpenAI-compatible reverse proxy in front of multiple LLM providers:
 model fallback chains, retries with backoff, per-API-key rate limiting and
 cost caps, response caching, streaming passthrough, Prometheus metrics and a
