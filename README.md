@@ -90,7 +90,7 @@ go build -o bin/gateway ./cmd/gateway
 OPENROUTER_API_KEY=... GATEWAY_CLIENT_KEY=... ./bin/gateway -config configs/config.yaml
 ```
 
-Grafana at `:3000` (admin/admin), Prometheus at `:9090`. Import
+Grafana at `:3000` (admin/admin, local use only; change before exposing it), Prometheus at `:9090`. Import
 `deployments/grafana-dashboard.json` and point it at the Prometheus
 datasource.
 
@@ -119,8 +119,7 @@ with usage parsing.
 
 `cmd/loadtest` is a small concurrent HTTP client used in place of k6 (not
 available in the environment this was built in) to get real numbers against
-the mock provider, run on a separate box (3 vCPU / 11GiB, shared) rather than
-the tiny production host this later gets deployed next to:
+the mock provider, run on a small shared VM (3 vCPU / 11GiB):
 
 | Scenario | Requests | Concurrency | Throughput | p50 | p90 | p99 |
 |---|---|---|---|---|---|---|
